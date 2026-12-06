@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import AppAlert from "@/components/shared/AppAlert.vue";
 import AppButton from "@/components/shared/AppButton.vue";
 import AppTabs from "@/components/shared/AppTabs.vue";
 import { vExternalLinks } from "@/composables/external-links";
@@ -26,11 +27,29 @@ const contentUrl = computed(() =>
 );
 
 const { data: content } = useFetchText(contentUrl);
+
+const selectedEntry = computed(() => rule.languages[selectedTab.value]);
+const invalidation = computed(() =>
+  selectedEntry.value?.status === "DEPRECATED"
+    ? (selectedEntry.value.invalidation ?? {})
+    : null,
+);
 </script>
 
 <template>
   <main>
     <AppTabs v-if="tabs.length > 1" v-model="selectedTab" :tabs="tabs" />
+    <AppAlert v-if="invalidation" variant="warning">
+      <strong> Deprecated rule for {{ languages[selectedTab] }} </strong>
+      <p v-if="invalidation.description">{{ invalidation.description }}</p>
+      <AppButton
+        v-if="invalidation.reference"
+        text="See reference"
+        variant="black"
+        type="external_link"
+        :link="invalidation.reference"
+      />
+    </AppAlert>
     <article class="rule-content" v-external-links v-html="content"></article>
     <div class="rule-actions">
       <AppButton text="Go back to list" variant="neutral" link="/rules" />

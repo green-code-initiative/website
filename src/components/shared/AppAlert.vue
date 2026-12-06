@@ -11,9 +11,9 @@ defineProps<{ variant: "error" | "success" | "warning" }>();
     <CircleCheckBigIcon v-if="variant === 'success'" />
     <CircleXIcon v-if="variant === 'error'" />
     <TriangleAlertIcon v-if="variant === 'warning'" />
-    <p>
+    <div class="content">
       <slot />
-    </p>
+    </div>
   </div>
 </template>
 
@@ -29,6 +29,13 @@ defineProps<{ variant: "error" | "success" | "warning" }>();
     flex-shrink: 0;
     width: 1.5rem;
     height: 1.5rem;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
   }
 
   &.error {

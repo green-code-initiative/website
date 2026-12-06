@@ -33,6 +33,12 @@ declare type Rule = {
 
 declare type RuleLanguageEntry = {
   status: string;
+  invalidation?: RuleInvalidation;
+};
+
+declare type RuleInvalidation = {
+  description?: string;
+  reference?: string;
 };
 
 declare type RuleMeta = {
