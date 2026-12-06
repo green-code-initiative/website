@@ -50,7 +50,8 @@ const emit = defineEmits<{
   font-weight: 700;
 
   &.active {
-    background: hsl(var(--surface-accent));
+    background: hsl(var(--text-primary) / 0.12);
+    color: hsl(var(--text-primary));
   }
 }
 </style>

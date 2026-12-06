@@ -3,11 +3,41 @@ import ChartLineIcon from "@/assets/icons/chart_line.svg?component";
 import GithubIcon from "@/assets/icons/github.svg?component";
 import SearchIcon from "@/assets/icons/search.svg?component";
 import ProjectContribution from "@/components/projects/ProjectContribution.vue";
-import AppCard from "@/components/shared/AppCard.vue";
+import SupportedTechnologies from "@/components/projects/SupportedTechnologies.vue";
 import AppFeatureCard from "@/components/shared/AppFeatureCard.vue";
 import AppProcessSteps from "@/components/shared/AppProcessSteps.vue";
 import AppSection from "@/components/shared/AppSection.vue";
 import ContactForm from "@/components/shared/form/ContactForm.vue";
+
+const technologies = [
+  {
+    name: "Java/Kotlin",
+    description:
+      "Détection d'anti-patterns dans les applications Java et Spring.",
+  },
+  {
+    name: "Python",
+    description:
+      "Identification des problèmes d'efficacité dans le code Python et les frameworks ML.",
+  },
+  {
+    name: "JavaScript/TypeScript",
+    description:
+      "Analyse des applications web pour détecter les patterns énergivores.",
+  },
+  {
+    name: "C/C++",
+    description: "Optimisation des applications natives en C et C++.",
+  },
+  {
+    name: "C# (.NET)",
+    description: "Optimisation des applications .NET et ASP.NET Core.",
+  },
+  {
+    name: "Actions/YAML",
+    description: "Amélioration de l'efficacité des workflows CI/CD.",
+  },
+];
 
 const contributionOpportunities = [
   {
@@ -81,48 +111,7 @@ const processSteps = [
     sub-title="Green CodeQL évolue progressivement pour couvrir plusieurs langages de programmation supportés par CodeQL."
     container
   >
-    <div class="languages-grid">
-      <AppCard class="language-card" align="center">
-        <div class="language-icon">☕</div>
-        <h3>Java/Kotlin</h3>
-        <p>Détection d'anti-patterns dans les applications Java et Spring.</p>
-      </AppCard>
-
-      <AppCard class="language-card" align="center">
-        <div class="language-icon">🐍</div>
-        <h3>Python</h3>
-        <p>
-          Identification des problèmes d'efficacité dans le code Python et les
-          frameworks ML.
-        </p>
-      </AppCard>
-
-      <AppCard class="language-card" align="center">
-        <div class="language-icon">📜</div>
-        <h3>JavaScript/TypeScript</h3>
-        <p>
-          Analyse des applications web pour détecter les patterns énergivores.
-        </p>
-      </AppCard>
-
-      <AppCard class="language-card" align="center">
-        <div class="language-icon">⚙️</div>
-        <h3>C/C++</h3>
-        <p>Optimisation des applications natives en C et C++.</p>
-      </AppCard>
-
-      <AppCard class="language-card" align="center">
-        <div class="language-icon">🔷</div>
-        <h3>C# (.NET)</h3>
-        <p>Optimisation des applications .NET et ASP.NET Core.</p>
-      </AppCard>
-
-      <AppCard class="language-card" align="center">
-        <div class="language-icon">▶️</div>
-        <h3>Actions/YAML</h3>
-        <p>Amélioration de l'efficacité des workflows CI/CD.</p>
-      </AppCard>
-    </div>
+    <SupportedTechnologies :technologies="technologies" />
   </AppSection>
 
   <ProjectContribution
@@ -152,30 +141,5 @@ const processSteps = [
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.25rem;
-}
-
-.languages-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2rem;
-  width: 100%;
-}
-
-.language-card {
-  .language-icon {
-    font-size: 3.5rem;
-    margin-bottom: 1rem;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-    color: hsl(var(--primary-700));
-  }
-
-  p {
-    color: hsl(var(--text-accent));
-    font-size: 0.9rem;
-  }
 }
 </style>

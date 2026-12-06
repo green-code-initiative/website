@@ -84,53 +84,52 @@ const contributionGuide = {
   <AppSection title="Intégrations disponibles et futures" container>
     <div class="integration-grid">
       <AppCard class="integration-card">
-        <div class="header">
+        <div class="integration-header">
           <h3>Extension VSCode</h3>
-          <span class="status-badge available">Disponible</span>
+          <span class="integration-status available">Disponible</span>
         </div>
         <p>
-          Intégration directe dans Visual Studio Code pour que les développeurs
-          puissent consulter les métriques d'éco-conception sans quitter leur
-          IDE.
+          Consultez les métriques d'éco-conception directement dans Visual
+          Studio Code, sans quitter votre IDE.
         </p>
         <AppButton
           text="Télécharger"
           variant="primary"
-          href="https://github.com/green-code-initiative/creedengo-dashboard/releases"
+          link="https://github.com/green-code-initiative/creedengo-dashboard/releases"
           type="external_link"
         />
       </AppCard>
 
       <AppCard class="integration-card">
-        <div class="header">
+        <div class="integration-header">
           <h3>Plugin SonarQube</h3>
-          <span class="status-badge in-progress">En développement</span>
+          <span class="integration-status in-progress">En développement</span>
         </div>
         <p>
-          Page d'extension SonarQube permettant de visualiser les métriques
-          d'éco-conception directement dans l'interface SonarQube du projet.
+          Visualisez les métriques d'éco-conception directement dans l'interface
+          SonarQube de votre projet.
         </p>
       </AppCard>
 
       <AppCard class="integration-card">
-        <div class="header">
+        <div class="integration-header">
           <h3>Intégrations CI/CD</h3>
-          <span class="status-badge planned">Planifié</span>
+          <span class="integration-status planned">Planifié</span>
         </div>
         <p>
-          Intégration dans les workflows CI/CD (GitHub, GitLab, Bitbucket, Azure
-          DevOps) pour afficher les métriques dans les Pull/Merge Requests.
+          Affichez les métriques dans vos Pull/Merge Requests avec GitHub,
+          GitLab, Bitbucket ou Azure DevOps.
         </p>
       </AppCard>
 
       <AppCard class="integration-card">
-        <div class="header">
+        <div class="integration-header">
           <h3>Wikis et documentation</h3>
-          <span class="status-badge planned">Planifié</span>
+          <span class="integration-status planned">Planifié</span>
         </div>
         <p>
-          Widgets intégrables dans les wikis projet (Confluence, GitHub/GitLab,
-          SharePoint) pour sensibiliser les décideurs.
+          Intégrez des widgets dans Confluence, GitHub, GitLab ou SharePoint
+          pour sensibiliser les décideurs.
         </p>
       </AppCard>
     </div>
@@ -178,51 +177,43 @@ const contributionGuide = {
 
 .integration-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
 }
 
 .integration-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-
-  .header {
+  .integration-header {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .status-badge {
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    align-self: flex-start;
-
-    &.available {
-      background-color: hsl(var(--primary-200));
-      color: hsl(var(--primary-900));
-    }
-
-    &.in-progress {
-      background-color: hsl(var(--warning-300));
-      color: hsl(var(--neutral-900));
-    }
-
-    &.planned {
-      background-color: hsl(var(--secondary-100));
-      color: hsl(var(--secondary-900));
-    }
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
   }
 
   p {
     color: hsl(var(--text-accent));
   }
 
-  a {
-    align-self: flex-end;
+  .integration-status {
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .available {
+    background: hsl(var(--primary-500) / 0.12);
+    color: hsl(var(--text-primary));
+  }
+
+  .in-progress {
+    background: hsl(var(--warning-300));
+  }
+
+  .planned {
+    background: hsl(var(--secondary-500) / 0.12);
+    color: hsl(var(--text-secondary));
   }
 }
 </style>

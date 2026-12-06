@@ -3,6 +3,7 @@ import BracesIcon from "@/assets/icons/braces.svg?component";
 import ChartLineIcon from "@/assets/icons/chart_line.svg?component";
 import MicroscopeIcon from "@/assets/icons/microscope.svg?component";
 import ProjectContribution from "@/components/projects/ProjectContribution.vue";
+import SupportedTechnologies from "@/components/projects/SupportedTechnologies.vue";
 import AppButton from "@/components/shared/AppButton.vue";
 import AppFeatureCard from "@/components/shared/AppFeatureCard.vue";
 import AppProcessSteps from "@/components/shared/AppProcessSteps.vue";
@@ -23,6 +24,21 @@ const processSteps = [
     title: "Comparez les résultats",
     description:
       "Consultez le rapport pour déterminer quelle variante consomme le moins.",
+  },
+];
+
+const profilers = [
+  {
+    name: "Mac Silicon (Zeus)",
+    icon: "🖥️",
+    description:
+      "Lecture directe des compteurs matériels via IOKit, avec une précision sub-milliseconde par composant (CPU, GPU, ANE, DRAM). Réservé aux Mac Apple Silicon.",
+  },
+  {
+    name: "CodeCarbon",
+    icon: "🌍",
+    description:
+      "Estimation logicielle basée sur le TDP du processeur et son taux d'utilisation, multiplateforme, avec conversion en équivalent CO₂.",
   },
 ];
 
@@ -84,29 +100,7 @@ const contributionOpportunities = [
   </AppSection>
 
   <AppSection title="Profilers pris en charge" container>
-    <div class="profilers-list">
-      <div class="profiler-item">
-        <div class="profiler-icon">🖥️</div>
-        <div class="profiler-content">
-          <h3>Mac Silicon (Zeus)</h3>
-          <p>
-            Lecture directe des compteurs matériels via IOKit, avec une
-            précision sub-milliseconde par composant (CPU, GPU, ANE, DRAM).
-            Réservé aux Mac Apple Silicon.
-          </p>
-        </div>
-      </div>
-      <div class="profiler-item">
-        <div class="profiler-icon">🌍</div>
-        <div class="profiler-content">
-          <h3>CodeCarbon</h3>
-          <p>
-            Estimation logicielle basée sur le TDP du processeur et son taux
-            d'utilisation, multiplateforme, avec conversion en équivalent CO₂.
-          </p>
-        </div>
-      </div>
-    </div>
+    <SupportedTechnologies :technologies="profilers" />
   </AppSection>
 
   <ProjectContribution
@@ -141,27 +135,5 @@ const contributionOpportunities = [
   display: flex;
   justify-content: center;
   margin-block-start: 1rem;
-}
-
-.profilers-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  width: 100%;
-}
-
-.profiler-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-
-  .profiler-icon {
-    font-size: 2.5rem;
-    flex-shrink: 0;
-  }
-
-  .profiler-content p {
-    color: hsl(var(--text-accent));
-  }
 }
 </style>

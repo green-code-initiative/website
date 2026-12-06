@@ -4,21 +4,24 @@ import HeartHandshakeIcon from "@/assets/icons/heart_handshake.svg?component";
 import LeafIcon from "@/assets/icons/leaf.svg?component";
 import SearchIcon from "@/assets/icons/search.svg?component";
 import ProjectContribution from "@/components/projects/ProjectContribution.vue";
-import AppButton from "@/components/shared/AppButton.vue";
-import AppCard from "@/components/shared/AppCard.vue";
+import SupportedTechnologies from "@/components/projects/SupportedTechnologies.vue";
 import AppFeatureCard from "@/components/shared/AppFeatureCard.vue";
 import AppSection from "@/components/shared/AppSection.vue";
 import ContactForm from "@/components/shared/form/ContactForm.vue";
 
 const technologies = [
-  { name: "Java", repositoryName: "creedengo-java" },
-  { name: "JS / TS", repositoryName: "creedengo-javascript" },
-  { name: "PHP", repositoryName: "creedengo-php" },
-  { name: "Python", repositoryName: "creedengo-python" },
-  { name: "C#", repositoryName: "creedengo-csharp" },
-  { name: "Android", repositoryName: "ecoCode-android" },
-  { name: "iOS", repositoryName: "creedengo-ios" },
-] as const;
+  { name: "Java", icon: "J", repositoryName: "creedengo-java" },
+  { name: "JS / TS", icon: "JS", repositoryName: "creedengo-javascript" },
+  { name: "PHP", icon: "PHP", repositoryName: "creedengo-php" },
+  { name: "Python", icon: "Py", repositoryName: "creedengo-python" },
+  { name: "C#", icon: "C#", repositoryName: "creedengo-csharp" },
+  { name: "Android", icon: "A", repositoryName: "ecoCode-android" },
+  { name: "iOS", icon: "iOS", repositoryName: "creedengo-ios" },
+].map(({ name, icon, repositoryName }) => ({
+  name,
+  icon,
+  href: `https://github.com/green-code-initiative/${repositoryName}`,
+}));
 
 const contributionOpportunities = [
   {
@@ -69,17 +72,7 @@ const contributionOpportunities = [
     sub-title="Creedengo s'adapte à vos technologies préférées avec 7 langages supportés :"
     container
   >
-    <div class="tech-grid">
-      <AppCard v-for="tech in technologies" :key="tech.name" align="center">
-        <h3>{{ tech.name }}</h3>
-        <AppButton
-          text="Je découvre"
-          variant="secondary"
-          :link="`https://github.com/green-code-initiative/${tech.repositoryName}`"
-          type="external_link"
-        />
-      </AppCard>
-    </div>
+    <SupportedTechnologies :technologies="technologies" />
   </AppSection>
 
   <ProjectContribution
@@ -109,13 +102,6 @@ const contributionOpportunities = [
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  width: 100%;
-}
-
-.tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
   width: 100%;
 }
 
