@@ -27,7 +27,7 @@ section {
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  margin: 3rem 0 6rem;
+  margin: 3rem 0;
   text-align: center;
 
   h2 {

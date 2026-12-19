@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import BracesIcon from "@/assets/icons/braces.svg?component";
-import HeartHandshakeIcon from "@/assets/icons/heart_handshake.svg?component";
-import LeafIcon from "@/assets/icons/leaf.svg?component";
-import SearchIcon from "@/assets/icons/search.svg?component";
+import CreedengoFeatureCards from "@/components/projects/CreedengoFeatureCards.vue";
 import ProjectContribution from "@/components/projects/ProjectContribution.vue";
 import SupportedTechnologies from "@/components/projects/SupportedTechnologies.vue";
-import AppFeatureCard from "@/components/shared/AppFeatureCard.vue";
 import AppSection from "@/components/shared/AppSection.vue";
 import ContactForm from "@/components/shared/form/ContactForm.vue";
 
@@ -43,28 +39,8 @@ const contributionOpportunities = [
 </script>
 
 <template>
-  <AppSection title="L'éco-conception au cœur de l'analyse de code" container>
-    <div class="feature-grid">
-      <AppFeatureCard title="Identification des défauts" :icon="SearchIcon">
-        Une collection de plugins pour <strong>SonarQube</strong> qui analyse
-        votre base de code et identifie les structures problématiques.
-      </AppFeatureCard>
-
-      <AppFeatureCard title="Impact écologique" :icon="LeafIcon">
-        Aide à limiter l'<strong>impact environnemental</strong> de vos
-        programmes en détectant les surconsommations d'énergie et de ressources.
-      </AppFeatureCard>
-
-      <AppFeatureCard title="Open Source et gratuit" :icon="BracesIcon">
-        Complètement <strong>open-source</strong> et gratuit, accessible à tous
-        les développeurs.
-      </AppFeatureCard>
-
-      <AppFeatureCard title="Force du collectif" :icon="HeartHandshakeIcon">
-        Propulsé par les contributions d'<strong>entreprises</strong>, de
-        <strong>laboratoires</strong> et d'<strong>individuels</strong>.
-      </AppFeatureCard>
-    </div>
+  <AppSection container>
+    <CreedengoFeatureCards />
   </AppSection>
 
   <AppSection
@@ -96,18 +72,3 @@ const contributionOpportunities = [
     ]"
   />
 </template>
-
-<style scoped lang="scss">
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  width: 100%;
-}
-
-@media (max-width: 640px) {
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

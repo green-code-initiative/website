@@ -1,13 +1,9 @@
 <script setup lang="ts">
+import { projectList } from "@/assets/data/projects";
 import ProjectList from "@/components/projects/ProjectList.vue";
 import AppHero from "@/components/shared/AppHero.vue";
 import { useHead } from "@unhead/vue";
-import { computed, ref } from "vue";
-import { useRouter, type RouteRecordNormalized } from "vue-router";
-
-type RouteWithProjectMeta = RouteRecordNormalized & {
-  meta: { project: NonNullable<RouteRecordNormalized["meta"]["project"]> };
-};
+import { ref } from "vue";
 
 useHead({
   title: "Nos Projets - Green Code Initiative",
@@ -19,22 +15,6 @@ useHead({
     },
   ],
 });
-
-const router = useRouter();
-
-const projects = computed(() =>
-  router
-    .getRoutes()
-    .filter((route): route is RouteWithProjectMeta => !!route.meta.project)
-    .map((route) => ({
-      path: route.path,
-      name: route.meta.project.title,
-      logoComponent: route.meta.project.logoComponent,
-      type: route.meta.project.type,
-      status: route.meta.project.status,
-      description: route.meta.project.description,
-    })),
-);
 
 const selectedType = ref("all");
 const selectedStatus = ref("all");
@@ -66,7 +46,7 @@ const selectedStatus = ref("all");
     </div>
 
     <ProjectList
-      :projects="projects"
+      :projects="projectList"
       :selected-type="selectedType"
       :selected-status="selectedStatus"
     />

@@ -8,7 +8,7 @@ const route = useRoute();
 const project = computed(() => route.meta.project);
 
 const head = computed(() => ({
-  title: `${project.value?.title ?? "Projets"} - Green Code Initiative`,
+  title: `${project.value?.name ?? "Projets"} - Green Code Initiative`,
   meta: [
     {
       name: "description",
@@ -29,10 +29,10 @@ useHead(head);
         :is="project.logoComponent"
         width="80"
         height="80"
-        :alt="`Logo ${project.title}`"
+        :alt="`Logo ${project.name}`"
       />
       <div class="title">
-        <h1>{{ project.title }}</h1>
+        <h1>{{ project.name }}</h1>
         <p v-if="project.subTitle" class="subtitle">{{ project.subTitle }}</p>
       </div>
       <p class="description">
