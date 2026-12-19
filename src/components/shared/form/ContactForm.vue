@@ -1,28 +1,14 @@
 <template>
   <AppSection :title="title" :id="sectionId">
     <form @submit.prevent="submitForm" aria-label="Formulaire de contact">
-      <div class="form-field" role="radiogroup" aria-labelledby="i-am">
+      <div class="form-field">
         <span class="text-label" id="i-am">Je suis :</span>
-        <label for="individual" class="radio-field">
-          <input
-            type="radio"
-            id="individual"
-            name="type"
-            v-model="type"
-            value="individu"
-          />
-          Un individu
-        </label>
-        <label for="organization" class="radio-field">
-          <input
-            type="radio"
-            id="organization"
-            name="type"
-            v-model="type"
-            value="organisation"
-          />
-          Une organisation
-        </label>
+        <AppRadioGroup
+          v-model="type"
+          name="type"
+          :items="typeItems"
+          labelledby="i-am"
+        />
       </div>
 
       <Selectfield
@@ -83,6 +69,7 @@ import AppButton from "@/components/shared/AppButton.vue";
 // TODO Maybe we can import it only if form has been touched?
 import Captcha from "@/components/shared/form/AppCaptcha.vue";
 import Fieldset from "@/components/shared/form/AppFieldset.vue";
+import AppRadioGroup from "@/components/shared/form/AppRadioGroup.vue";
 import Selectfield from "@/components/shared/form/AppSelectfield.vue";
 import Textfield from "@/components/shared/form/AppTextfield.vue";
 import { post } from "@/util/fetch";
@@ -119,6 +106,10 @@ const submitForm = async (event: Event) => {
   }
 };
 
+const typeItems = [
+  { id: "individu", label: "Un individu" },
+  { id: "organisation", label: "Une organisation" },
+];
 const type = ref("individu");
 const subject = ref(props.individualOptions[0] || "");
 
@@ -156,39 +147,6 @@ form {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-}
-
-.radio-field {
-  display: flex;
-  gap: 1rem;
-  margin-block-end: 0.5rem;
-}
-
-label {
-  cursor: pointer;
-}
-
-input[type="radio"] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  padding: 2px;
-  background-clip: content-box;
-  border: 2px solid hsl(var(--surface-accent));
-  background-color: hsl(var(--surface-accent));
-  border-radius: 50%;
-  font-size: 18px;
-  font-weight: 500;
-
-  &:checked {
-    width: 20px;
-    height: 20px;
-    border: 2px solid hsl(var(--primary-600));
-    background-color: hsl(var(--primary-600));
-  }
 }
 
 .form-submit {

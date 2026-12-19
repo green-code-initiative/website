@@ -53,7 +53,9 @@ useHead({ meta: [{ name: "robots", content: "noindex" }] });
       :languages="data.meta.languages"
       :content-url-template="data.meta.contentUrlTemplate"
     />
-    <p class="loading" v-else>Loading...</p>
+    <div v-else class="skeleton-list" role="status" aria-label="Loading">
+      <div v-for="n in 4" :key="n" class="skeleton" />
+    </div>
   </div>
 </template>
 
@@ -101,7 +103,31 @@ useHead({ meta: [{ name: "robots", content: "noindex" }] });
   }
 }
 
-.loading {
-  height: 100vh;
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100vh;
+  margin-top: 2rem;
+}
+
+.skeleton {
+  height: 5rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--surface));
+  box-shadow: var(--shadow-border-small);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }
 </style>
